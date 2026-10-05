@@ -394,6 +394,7 @@ for package in ${bun_package_install[@]}; do
 done
 
 bunx skills add jakubkrehel/make-interfaces-feel-better
+bunx skills add danyuchn/asd-ste100-skill
 codex plugin marketplace add DietrichGebert/ponytail
 
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
