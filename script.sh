@@ -393,6 +393,7 @@ for package in ${bun_package_install[@]}; do
   bun i -g ${package}
 done
 
+bunx skills@latest add emilkowalski/skills
 bunx skills add jakubkrehel/make-interfaces-feel-better
 bunx skills add danyuchn/asd-ste100-skill
 codex plugin marketplace add DietrichGebert/ponytail
