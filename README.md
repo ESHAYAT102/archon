@@ -1,10 +1,8 @@
 # Archon
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ESHAYAT102/archon/refs/heads/main/script.sh | bash
+curl -fsSL https://gitlab.local/esh/archon/-/raw/main/script.sh | bash
 ```
-
-The full setup also installs the MacOS Icons theme.
 
 ### Flags
 
@@ -15,14 +13,14 @@ The full setup also installs the MacOS Icons theme.
 
 ```bash
 # try only
-curl -fsSL https://raw.githubusercontent.com/ESHAYAT102/archon/refs/heads/main/try.sh | bash
+curl -fsSL https://gitlab.local/esh/archon/-/raw/main/try.sh | bash
 
 # dictate only
-curl -fsSL https://raw.githubusercontent.com/ESHAYAT102/archon/refs/heads/main/dictate.sh | bash
+curl -fsSL https://gitlab.local/esh/archon/-/raw/main/dictate.sh | bash
 
 # emoji only
-curl -fsSL https://raw.githubusercontent.com/ESHAYAT102/archon/refs/heads/main/emoji.sh | bash
+curl -fsSL https://gitlab.local/esh/archon/-/raw/main/emoji.sh | bash
 
 # logo only
-curl -fsSL https://raw.githubusercontent.com/ESHAYAT102/archon/refs/heads/main/logo.sh | bash
+curl -fsSL https://gitlab.local/esh/archon/-/raw/main/logo.sh | bash
 ```
