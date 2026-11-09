@@ -1,7 +1,7 @@
 # Archon
 
 ```bash
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/script.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/script.sh | bash
 ```
 
 ### Flags
@@ -13,14 +13,14 @@ curl -fsSL https://gitlab.local/esh/archon/-/raw/main/script.sh | bash
 
 ```bash
 # try only
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/try.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/try.sh | bash
 
 # dictate only
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/dictate.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/dictate.sh | bash
 
 # emoji only
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/emoji.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/emoji.sh | bash
 
 # logo only
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/logo.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/logo.sh | bash
 ```
