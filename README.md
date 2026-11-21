@@ -23,7 +23,7 @@ curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/dictate.sh | bas
 curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/emoji.sh | bash
 
 # caelestia / island only
-curl -fsSL https://gitlab.local/esh/archon/-/raw/main/caelestia.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/caelestia.sh | bash
 
 # logo only
 curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/logo.sh | bash
