@@ -12,7 +12,20 @@ print_logo() {
 EOF
 }
 
+pacman_packages_remove=(
+  folio
+  kdenlive
+  limine-snapper-sync
+  signal-desktop
+  xournalpp
+  typora
+  mako
+  swayosd
+  libreoffice-fresh
+)
+
 pacman_packages_install=(
+  nautilus
   flatpak
   fish
   ghostty
@@ -190,9 +203,6 @@ sudo pacman -Syu --noconfirm
 
 omarchy remove service 1password
 omarchy webapp remove all
-omarchy pkg add flea
-flea --default
-systemctl --user restart xdg-desktop-portal
 omarchy plugin add https://github.com/brianblakely/omanote.git --enable -y
 omarchy plugin add https://github.com/GennaroRiccio/update-widget.git --enable -y
 omarchy plugin add https://github.com/fernandomenolli/omarchy-sill.git --enable -y
@@ -209,15 +219,26 @@ sudo install -Dm644 "$HOME/.config/omarchy/plugins/esh.ajazz-keyboard/udev/70-aj
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 
-for package in ${pacman_packages_remove[@]}; do
-  sudo pacman -R --noconfirm kdenlive limine-snapper-sync signal-desktop xournalpp typora mako swayosd libreoffice-fresh
+# remove what is installed (a missing package is skipped, not an error)
+to_remove=()
+for package in "${pacman_packages_remove[@]}"; do
+  pacman -Qq "$package" >/dev/null 2>&1 && to_remove+=("$package")
 done
+if [ "${#to_remove[@]}" -gt 0 ]; then
+  sudo pacman -Rns --noconfirm "${to_remove[@]}"
+fi
 
 omarchy install editor zed
 
 for package in ${pacman_packages_install[@]}; do
   sudo pacman -S --noconfirm ${package}
 done
+
+# Nautilus is the default file manager, for folders and for the file chooser portal
+xdg-mime default org.gnome.Nautilus.desktop inode/directory
+mkdir -p "$HOME/.config/xdg-desktop-portal"
+printf '[preferred]\ndefault=hyprland;gtk\norg.freedesktop.impl.portal.FileChooser=gtk\norg.freedesktop.impl.portal.Secret=gnome-keyring\n' > "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+systemctl --user restart xdg-desktop-portal 2>/dev/null || true
 
 for package in ${yay_package_install[@]}; do
   yay -S --noconfirm ${package}
