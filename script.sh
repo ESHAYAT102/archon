@@ -447,7 +447,7 @@ bun run build
 cd ..
 rm -rf vicinae-codex-extension
 
-curl -fsSL https://gitlab.eshayat.com/eshayat/fonts/-/raw/main/install.sh | bash
+curl -fsSL https://gitlab.eshayat.com/eshayat/omarchy-fonts/-/raw/main/install.sh | bash
 
 git clone https://github.com/vinceliuice/MacTahoe-icon-theme.git
 cd MacTahoe-icon-theme/cursors
