@@ -447,11 +447,7 @@ bun run build
 cd ..
 rm -rf vicinae-codex-extension
 
-git clone https://github.com/ESHAYAT102/fonts.git
-cd fonts
-mv ./* ~/.local/share/fonts/
-cd ..
-rm -rf fonts
+curl -fsSL https://gitlab.eshayat.com/eshayat/fonts/-/raw/main/install.sh | bash
 
 git clone https://github.com/vinceliuice/MacTahoe-icon-theme.git
 cd MacTahoe-icon-theme/cursors
@@ -465,12 +461,7 @@ gsettings set org.gnome.desktop.interface cursor-size 28
 omarchy-font-set "FiraCode Nerd Font"
 omarchy-theme-install https://gitlab.eshayat.com/eshayat/omarchy-catppuccin-mocha-theme
 
-git clone https://github.com/ESHAYAT102/MacOS-icon-theme
-cd ./MacOS-icon-theme
-chmod +x install.sh
-./install.sh
-cd ..
-rm -rf ./MacOS-icon-theme
+curl -fsSL https://gitlab.eshayat.com/eshayat/MacOS-icon-theme/-/raw/main/install.sh | bash
 
 git clone https://gitlab.eshayat.com/eshayat/dotfiles
 cd ./dotfiles
