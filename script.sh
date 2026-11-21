@@ -130,24 +130,6 @@ setup_emoji() {
   echo "emoji: patched omarchy-menu-emoji-insert — uses Ctrl+V instead of Shift+Insert"
 }
 
-setup_dictate() {
-  local qml="/usr/share/omarchy/shell/plugins/bar/indicators/Dictation.qml"
-
-  if [ ! -f "$qml" ]; then
-    echo "dictate: $qml not found — skipping"
-    return 0
-  fi
-
-  if grep -q 'voxtype record toggle' "$qml"; then
-    echo "dictate: already patched (click toggles dictate)"
-    return 0
-  fi
-
-  sudo sed -i 's|root.bar.run("omarchy-voxtype-config")|root.bar.run("voxtype record toggle")|' "$qml"
-  echo "dictate: patched Dictation.qml — click now toggles dictate"
-  omarchy restart shell 2>/dev/null || true
-}
-
 CAELESTIA_REPO="${CAELESTIA_REPO:-https://gitlab.eshayat.com/eshayat/caelestia.git}"
 DOTFILES_REPO="${DOTFILES_REPO:-https://gitlab.eshayat.com/eshayat/dotfiles.git}"
 ISLAND_PLUGIN_REPO="${ISLAND_PLUGIN_REPO:-https://github.com/Guilhermerisu/island.git}"
@@ -194,10 +176,6 @@ clear
 print_logo
 
 case "${1:-}" in
-  --dictate)
-    setup_dictate
-    exit 0
-    ;;
   --emoji)
     setup_emoji
     exit 0
