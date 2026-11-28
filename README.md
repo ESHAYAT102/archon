@@ -1,7 +1,7 @@
 # Archon
 
 ```bash
-curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/script.sh | bash
+curl -fsSL https://get.eshayat.com/archon/script.sh | bash
 ```
 
 ### Flags
@@ -12,11 +12,11 @@ curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/script.sh | bash
 
 ```bash
 # emoji only
-curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/emoji.sh | bash
+curl -fsSL https://get.eshayat.com/archon/emoji.sh | bash
 
 # caelestia / island only
-curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/caelestia.sh | bash
+curl -fsSL https://get.eshayat.com/archon/caelestia.sh | bash
 
 # logo only
-curl -fsSL https://gitlab.eshayat.com/eshayat/archon/-/raw/main/logo.sh | bash
+curl -fsSL https://get.eshayat.com/archon/logo.sh | bash
 ```

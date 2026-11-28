@@ -211,10 +211,10 @@ omarchy plugin add https://github.com/rtome85/omarchy-audio-plus.git --enable -y
 omarchy plugin add https://github.com/CloudDown/omarchy-cobalt.git --enable -y
 omarchy plugin add https://github.com/iamfitsum/omarchy-proton-vpn.git --enable -y
 omarchy plugin add https://github.com/AndyWeiBoan/omarchy-mission-control.git --enable -y
-omarchy plugin add https://gitlab.eshayat.com/eshayat/confetti-omarchy-plugin.git --enable -y
-omarchy plugin add https://gitlab.eshayat.com/eshayat/orbit-omarchy-plugin.git --enable -y
-omarchy plugin add https://gitlab.eshayat.com/eshayat/notification-center-omarchy-plugin --enable -y
-omarchy plugin add https://gitlab.eshayat.com/eshayat/ajazz-keyboard-omarchy-plugin.git --enable -y
+omarchy plugin add https://get.eshayat.com/confetti-omarchy-plugin.git --enable -y
+omarchy plugin add https://get.eshayat.com/orbit-omarchy-plugin.git --enable -y
+omarchy plugin add https://get.eshayat.com/notification-center-omarchy-plugin --enable -y
+omarchy plugin add https://get.eshayat.com/ajazz-keyboard-omarchy-plugin.git --enable -y
 sudo install -Dm644 "$HOME/.config/omarchy/plugins/esh.ajazz-keyboard/udev/70-ajazz-ak820.rules" /etc/udev/rules.d/70-ajazz-ak820.rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger
@@ -259,9 +259,9 @@ sudo chmod a+wr /opt/spotify
 sudo chmod a+wr /opt/spotify/Apps -R
 spicetify restore backup apply
 
-curl -fsSL https://gitlab.eshayat.com/eshayat/skater/-/raw/main/scripts/install.sh | sh
+curl -fsSL https://get.eshayat.com/skater/scripts/install.sh | sh
 
-curl -fsSL https://gitlab.eshayat.com/eshayat/vicinae-confetti-extension/-/raw/main/install.sh | bash
+curl -fsSL https://get.eshayat.com/vicinae-confetti-extension/install.sh | bash
 
 curl -fsSL https://bun.sh/install | bash
 for package in ${bun_package_install[@]}; do
@@ -276,14 +276,14 @@ codex plugin marketplace add DietrichGebert/ponytail
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 setup_tmux_palette
 
-git clone https://gitlab.eshayat.com/eshayat/vicinae-codex-extension.git
+git clone https://get.eshayat.com/vicinae-codex-extension.git
 cd vicinae-codex-extension
 bun i
 bun run build
 cd ..
 rm -rf vicinae-codex-extension
 
-curl -fsSL https://gitlab.eshayat.com/eshayat/omarchy-fonts/-/raw/main/install.sh | bash
+curl -fsSL https://get.eshayat.com/omarchy-fonts/install.sh | bash
 
 git clone https://github.com/vinceliuice/MacTahoe-icon-theme.git
 cd MacTahoe-icon-theme/cursors
@@ -297,9 +297,9 @@ gsettings set org.gnome.desktop.interface cursor-size 28
 omarchy-font-set "FiraCode Nerd Font"
 omarchy-theme-install https://gitlab.eshayat.com/eshayat/omarchy-catppuccin-mocha-theme
 
-curl -fsSL https://gitlab.eshayat.com/eshayat/MacOS-icon-theme/-/raw/main/install.sh | bash
+curl -fsSL https://get.eshayat.com/MacOS-icon-theme/install.sh | bash
 
-git clone https://gitlab.eshayat.com/eshayat/dotfiles
+git clone https://get.eshayat.com/dotfiles
 cd ./dotfiles
 chmod +x install.sh
 ./install.sh --all --theme catppuccin
