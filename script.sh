@@ -111,19 +111,36 @@ setup_tmux_palette() {
   mkdir -p "$HOME/.config/tmux"
 
   if [ -d "$install_dir/.git" ]; then
-    git -C "$install_dir" pull
+    git -C "$install_dir" pull || return 1
+  elif [ -e "$install_dir" ] || [ -L "$install_dir" ]; then
+    echo "tmux palette: $install_dir already exists and is not a git checkout" >&2
+    return 1
   else
-    rm -rf "$install_dir"
-    git clone https://github.com/eduwass/tmux-palette "$install_dir"
+    git clone https://github.com/eduwass/tmux-palette "$install_dir" || return 1
   fi
 
-  (cd "$install_dir" && bun i)
+  (cd "$install_dir" && bun i) || return 1
 
   touch "$HOME/.config/tmux/tmux.conf"
   grep -qxF "$bind_line" "$HOME/.config/tmux/tmux.conf" || printf '\n# Raycast-style command palette\n%s\n' "$bind_line" >> "$HOME/.config/tmux/tmux.conf"
 
   touch "$HOME/.tmux.conf"
   grep -qxF 'source-file ~/.config/tmux/tmux.conf' "$HOME/.tmux.conf" || printf 'source-file ~/.config/tmux/tmux.conf\n' >> "$HOME/.tmux.conf"
+}
+
+with_checkout() (
+  local repo="$1" subdir="$2"
+  shift 2
+  local work
+  work="$(mktemp -d)" || exit 1
+  trap 'rm -rf -- "$work"' EXIT
+  git clone "$repo" "$work/repo" &&
+    cd "$work/repo/$subdir" &&
+    "$@"
+)
+
+build_vicinae_extension() {
+  bun i && bun run build
 }
 
 setup_emoji() {
@@ -274,22 +291,13 @@ bunx skills add danyuchn/asd-ste100-skill
 codex plugin marketplace add DietrichGebert/ponytail
 
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-setup_tmux_palette
+setup_tmux_palette || exit 1
 
-git clone https://get.eshayat.com/vicinae-codex-extension.git
-cd vicinae-codex-extension
-bun i
-bun run build
-cd ..
-rm -rf vicinae-codex-extension
+with_checkout https://get.eshayat.com/vicinae-codex-extension.git . build_vicinae_extension || exit 1
 
 curl -fsSL https://get.eshayat.com/omarchy-fonts/install.sh | bash
 
-git clone https://github.com/vinceliuice/MacTahoe-icon-theme.git
-cd MacTahoe-icon-theme/cursors
-sudo ./install.sh
-cd ../..
-rm -rf MacTahoe-icon-theme
+with_checkout https://github.com/vinceliuice/MacTahoe-icon-theme.git cursors sudo ./install.sh || exit 1
 
 gsettings set org.gnome.desktop.interface cursor-theme 'MacTahoe'
 gsettings set org.gnome.desktop.interface cursor-size 28
@@ -299,12 +307,7 @@ omarchy-theme-install https://gitlab.eshayat.com/eshayat/omarchy-catppuccin-moch
 
 curl -fsSL https://get.eshayat.com/MacOS-icon-theme/install.sh | bash
 
-git clone https://get.eshayat.com/dotfiles
-cd ./dotfiles
-chmod +x install.sh
-./install.sh --all --theme catppuccin
-cd ..
-rm -rf ./dotfiles
+with_checkout https://get.eshayat.com/dotfiles . bash ./install.sh --all --theme catppuccin || exit 1
 omarchy restart shell
 
 rm -rf ~/.local/share/omarchy/applications/typora.desktop
