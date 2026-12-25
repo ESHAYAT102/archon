@@ -111,9 +111,11 @@ setup_tmux_palette() {
   mkdir -p "$HOME/.config/tmux"
 
   if [ -d "$install_dir/.git" ]; then
-    git -C "$install_dir" pull || return 1
+    git -C "$install_dir" pull || echo "tmux palette: could not update, using the existing checkout" >&2
+  elif [ -f "$install_dir/bin/tmux-palette.sh" ]; then
+    echo "tmux palette: using the existing copy" # the dotfiles installer copies it without .git
   elif [ -e "$install_dir" ] || [ -L "$install_dir" ]; then
-    echo "tmux palette: $install_dir already exists and is not a git checkout" >&2
+    echo "tmux palette: $install_dir already exists and is not tmux-palette" >&2
     return 1
   else
     git clone https://github.com/eduwass/tmux-palette "$install_dir" || return 1
@@ -138,6 +140,13 @@ with_checkout() (
     cd "$work/repo/$subdir" &&
     "$@"
 )
+
+# report a failed step; later steps do not depend on it and still run
+setup_failed=0
+step_failed() {
+  echo "archon: $1 failed, continuing with the next step" >&2
+  setup_failed=1
+}
 
 build_vicinae_extension() {
   bun i && bun run build
@@ -291,27 +300,31 @@ bunx skills add danyuchn/asd-ste100-skill
 codex plugin marketplace add DietrichGebert/ponytail
 
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-setup_tmux_palette || exit 1
+setup_tmux_palette || step_failed "tmux palette"
 
-with_checkout https://get.eshayat.com/vicinae-codex-extension.git . build_vicinae_extension || exit 1
+with_checkout https://get.eshayat.com/vicinae-codex-extension.git . build_vicinae_extension || step_failed "Vicinae Codex extension"
 
 curl -fsSL https://get.eshayat.com/omarchy-fonts/install.sh | bash
 
-with_checkout https://github.com/vinceliuice/MacTahoe-icon-theme.git cursors sudo ./install.sh || exit 1
-
-gsettings set org.gnome.desktop.interface cursor-theme 'MacTahoe'
-gsettings set org.gnome.desktop.interface cursor-size 28
+if with_checkout https://github.com/vinceliuice/MacTahoe-icon-theme.git cursors sudo ./install.sh; then
+  gsettings set org.gnome.desktop.interface cursor-theme 'MacTahoe'
+  gsettings set org.gnome.desktop.interface cursor-size 28
+else
+  step_failed "MacTahoe cursors"
+fi
 
 omarchy-font-set "FiraCode Nerd Font"
 omarchy-theme-install https://gitlab.eshayat.com/eshayat/omarchy-catppuccin-mocha-theme
 
 curl -fsSL https://get.eshayat.com/MacOS-icon-theme/install.sh | bash
 
-with_checkout https://get.eshayat.com/dotfiles . bash ./install.sh --all --theme catppuccin || exit 1
+with_checkout https://get.eshayat.com/dotfiles . bash ./install.sh --all --theme catppuccin || step_failed "dotfiles"
 omarchy restart shell
 
 rm -rf ~/.local/share/omarchy/applications/typora.desktop
 rm -rf ~/.local/share/applications/typora.desktop
 
 setup_power_behavior
-setup_caelestia
+setup_caelestia || step_failed "Caelestia"
+
+exit "$setup_failed"
